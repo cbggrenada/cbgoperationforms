@@ -4218,87 +4218,2693 @@ window.CBG_FORMS = [
   }
  },
  {
-  "key": "hse",
-  "code": "HSE",
-  "dept": "HSE",
-  "title": "Unsafe Condition / Incident Report",
-  "desc": "Anyone can report. If someone is hurt or in danger, act first and report after.",
+  "key": "pac_consumption",
+  "code": "PCE",
+  "dept": "Packaging",
+  "title": "Consumption & Efficiency Report",
+  "desc": "GR-PAC-R04 rev 7, page 1. One entry per shift: BBTs bottled, rejects, products on hold and bottle counters.",
   "fields": [
    {
-    "name": "Report Date",
+    "type": "section",
+    "n": "",
+    "name": "Shift",
+    "hint": "One entry per shift",
+    "cols": 4,
+    "note": ""
+   },
+   {
+    "name": "Date",
+    "label": "Date",
     "type": "date",
-    "options": null,
+    "unit": "",
+    "col": "",
+    "std": "",
     "req": true,
-    "hint": ""
+    "hint": "",
+    "span": 1
    },
    {
-    "name": "Time Observed",
-    "type": "time",
-    "options": null,
-    "req": true,
-    "hint": "Use 24-hour time, e.g. 14:30"
-   },
-   {
-    "name": "Reported By",
-    "type": "text",
-    "options": null,
-    "req": true,
-    "hint": ""
-   },
-   {
-    "name": "Area",
+    "name": "Shift",
+    "label": "Shift",
     "type": "choice",
-    "options": [
-     "Brewhouse",
-     "Fermentation & Filtration",
-     "Packaging Hall",
-     "Warehouse",
-     "Utilities / Boiler House",
-     "Laboratory",
-     "Yard & Loading Bay",
-     "Offices"
-    ],
+    "unit": "",
+    "col": "",
+    "std": "",
     "req": true,
-    "hint": ""
+    "hint": "",
+    "span": 3,
+    "options": [
+     "Shift 1 (12am–7am)",
+     "Shift 2 (7am–3pm)",
+     "Shift 3 (3pm–12am)"
+    ]
    },
    {
-    "name": "Report Type",
+    "name": "Product",
+    "label": "Product",
     "type": "choice",
+    "unit": "",
+    "col": "",
+    "std": "",
+    "req": true,
+    "hint": "",
+    "span": 4,
     "options": [
-     "Unsafe Condition",
-     "Unsafe Act",
-     "Near Miss",
-     "Incident / Injury"
+     "Carib",
+     "Stag",
+     "Star Malt",
+     "Malta Carib",
+     "Carlsberg",
+     "Guinness",
+     "Vitamalt",
+     "Maximalt",
+     "Mackeson",
+     "Shandy",
+     "Other"
+    ]
+   },
+   {
+    "type": "section",
+    "n": "1",
+    "name": "BBTs bottled",
+    "hint": "",
+    "cols": 4,
+    "note": ""
+   },
+   {
+    "type": "grid",
+    "name": "BBTs",
+    "hint": "",
+    "fmt": "BBT line {row} – {col}",
+    "rows": [
+     {
+      "name": "1",
+      "hint": ""
+     },
+     {
+      "name": "2",
+      "hint": ""
+     },
+     {
+      "name": "3",
+      "hint": ""
+     },
+     {
+      "name": "4",
+      "hint": ""
+     },
+     {
+      "name": "5",
+      "hint": ""
+     },
+     {
+      "name": "6",
+      "hint": ""
+     },
+     {
+      "name": "7",
+      "hint": ""
+     },
+     {
+      "name": "8",
+      "hint": ""
+     },
+     {
+      "name": "9",
+      "hint": ""
+     },
+     {
+      "name": "10",
+      "hint": ""
+     }
     ],
-    "req": true,
-    "hint": ""
+    "cols": [
+     {
+      "name": "BBT No",
+      "type": "text"
+     },
+     {
+      "name": "Product",
+      "type": "choice",
+      "options": [
+       "Carib",
+       "Stag",
+       "Star Malt",
+       "Malta Carib",
+       "Carlsberg",
+       "Guinness",
+       "Vitamalt",
+       "Maximalt",
+       "Mackeson",
+       "Shandy",
+       "Other"
+      ]
+     },
+     {
+      "name": "Start Time",
+      "type": "time"
+     },
+     {
+      "name": "Finish Time",
+      "type": "time"
+     },
+     {
+      "name": "Volume (HLs)",
+      "type": "number"
+     },
+     {
+      "name": "Remainder",
+      "type": "number"
+     }
+    ]
    },
    {
-    "name": "Description",
-    "type": "long",
-    "options": null,
-    "req": true,
-    "hint": "What did you see? Be specific about the location."
-   },
-   {
-    "name": "Severity",
-    "type": "choice",
-    "options": [
-     "Low",
-     "Medium",
-     "High",
-     "Critical"
-    ],
-    "req": true,
-    "hint": ""
-   },
-   {
-    "name": "Immediate Action Taken",
-    "type": "long",
-    "options": null,
+    "name": "Total Volume (HLs)",
+    "label": "Total volume",
+    "type": "number",
+    "unit": "HLs",
+    "col": "",
+    "std": "",
     "req": false,
-    "hint": ""
+    "hint": "",
+    "span": 1
+   },
+   {
+    "name": "Total Remainder",
+    "label": "Total remainder",
+    "type": "number",
+    "unit": "",
+    "col": "",
+    "std": "",
+    "req": false,
+    "hint": "",
+    "span": 1
+   },
+   {
+    "type": "section",
+    "n": "2",
+    "name": "Physical counts",
+    "hint": "",
+    "cols": 4,
+    "note": ""
+   },
+   {
+    "name": "Half and Over Fill Rejects",
+    "label": "Half and over fill rejects",
+    "type": "number",
+    "unit": "",
+    "col": "",
+    "std": "",
+    "req": false,
+    "hint": "",
+    "span": 2
+   },
+   {
+    "type": "grid",
+    "name": "Products on hold",
+    "hint": "",
+    "fmt": "On hold {row} – {col}",
+    "rows": [
+     {
+      "name": "1",
+      "hint": ""
+     },
+     {
+      "name": "2",
+      "hint": ""
+     },
+     {
+      "name": "3",
+      "hint": ""
+     }
+    ],
+    "cols": [
+     {
+      "name": "Time",
+      "type": "time"
+     },
+     {
+      "name": "Product",
+      "type": "choice",
+      "options": [
+       "Carib",
+       "Stag",
+       "Star Malt",
+       "Malta Carib",
+       "Carlsberg",
+       "Guinness",
+       "Vitamalt",
+       "Maximalt",
+       "Mackeson",
+       "Shandy",
+       "Other"
+      ]
+     },
+     {
+      "name": "Reason",
+      "type": "text"
+     }
+    ]
+   },
+   {
+    "type": "section",
+    "n": "3",
+    "name": "Bottle counters",
+    "hint": "",
+    "cols": 4,
+    "note": ""
+   },
+   {
+    "name": "Omnivision III Counter",
+    "label": "Omnivision III",
+    "type": "number",
+    "unit": "",
+    "col": "",
+    "std": "",
+    "req": false,
+    "hint": "",
+    "span": 1
+   },
+   {
+    "name": "Filler Counter",
+    "label": "Filler",
+    "type": "number",
+    "unit": "",
+    "col": "",
+    "std": "",
+    "req": false,
+    "hint": "",
+    "span": 1
+   },
+   {
+    "name": "Line Counter",
+    "label": "Line Counter",
+    "type": "number",
+    "unit": "",
+    "col": "",
+    "std": "",
+    "req": false,
+    "hint": "",
+    "span": 1
+   },
+   {
+    "name": "Saleable Product",
+    "label": "Saleable Product",
+    "type": "number",
+    "unit": "",
+    "col": "",
+    "std": "",
+    "req": false,
+    "hint": "",
+    "span": 1
+   },
+   {
+    "type": "section",
+    "n": "4",
+    "name": "Omnivision III",
+    "hint": "",
+    "cols": 4,
+    "note": ""
+   },
+   {
+    "name": "Omnivision Total Bottles",
+    "label": "Total bottles",
+    "type": "number",
+    "unit": "",
+    "col": "",
+    "std": "",
+    "req": false,
+    "hint": "",
+    "span": 1
+   },
+   {
+    "name": "Omnivision Total Rejects",
+    "label": "Total rejects",
+    "type": "number",
+    "unit": "",
+    "col": "",
+    "std": "",
+    "req": false,
+    "hint": "",
+    "span": 1
+   },
+   {
+    "name": "Omnivision % Rejects",
+    "label": "% rejects",
+    "type": "number",
+    "unit": "%",
+    "col": "",
+    "std": "",
+    "req": false,
+    "hint": "Worked out for you",
+    "span": 1
+   },
+   {
+    "type": "section",
+    "n": "5",
+    "name": "Remarks and sign-off",
+    "hint": "",
+    "cols": 4,
+    "note": ""
+   },
+   {
+    "name": "Remarks",
+    "label": "Remarks",
+    "type": "long",
+    "unit": "",
+    "col": "",
+    "std": "",
+    "req": false,
+    "hint": "",
+    "span": 4
+   },
+   {
+    "name": "Shift Supervisor",
+    "label": "Shift Supervisor",
+    "type": "text",
+    "unit": "",
+    "col": "",
+    "std": "",
+    "req": true,
+    "hint": "",
+    "span": 2
    }
+  ],
+  "short": "Consumption",
+  "doc": "GR-PAC-R04",
+  "target": {
+   "file": "CBG Supply Chain Hub/04 Packaging/CBG_Bottling_Consumption_2026.xlsx",
+   "table": "tblBottlingConsumption"
+  },
+  "auto": [
+   [
+    "Omnivision % Rejects",
+    "pct",
+    "Omnivision Total Rejects",
+    "Omnivision Total Bottles"
+   ]
+  ]
+ },
+ {
+  "key": "pac_downtime",
+  "code": "PDT",
+  "dept": "Packaging",
+  "title": "Filler Downtime Record",
+  "desc": "GR-PAC-R04 rev 7, downtime pages. One entry per stoppage, with the machine and what happened.",
+  "fields": [
+   {
+    "type": "section",
+    "n": "",
+    "name": "Stoppage",
+    "hint": "One entry per stop",
+    "cols": 4,
+    "note": "Log each stop when the line restarts. Time lost is worked out from the clock times."
+   },
+   {
+    "name": "Date",
+    "label": "Date",
+    "type": "date",
+    "unit": "",
+    "col": "",
+    "std": "",
+    "req": true,
+    "hint": "",
+    "span": 1
+   },
+   {
+    "name": "Shift",
+    "label": "Shift",
+    "type": "choice",
+    "unit": "",
+    "col": "",
+    "std": "",
+    "req": true,
+    "hint": "",
+    "span": 3,
+    "options": [
+     "Shift 1 (12am–7am)",
+     "Shift 2 (7am–3pm)",
+     "Shift 3 (3pm–12am)"
+    ]
+   },
+   {
+    "name": "Product",
+    "label": "Product",
+    "type": "choice",
+    "unit": "",
+    "col": "",
+    "std": "",
+    "req": true,
+    "hint": "",
+    "span": 4,
+    "options": [
+     "Carib",
+     "Stag",
+     "Star Malt",
+     "Malta Carib",
+     "Carlsberg",
+     "Guinness",
+     "Vitamalt",
+     "Maximalt",
+     "Mackeson",
+     "Shandy",
+     "Other"
+    ]
+   },
+   {
+    "name": "Clock Start",
+    "label": "Clock start (line stopped)",
+    "type": "time",
+    "unit": "",
+    "col": "",
+    "std": "",
+    "req": true,
+    "hint": "",
+    "span": 1
+   },
+   {
+    "name": "Clock Stop",
+    "label": "Clock stop (line restarted)",
+    "type": "time",
+    "unit": "",
+    "col": "",
+    "std": "",
+    "req": false,
+    "hint": "",
+    "span": 1
+   },
+   {
+    "name": "Time Lost (mins)",
+    "label": "Time lost",
+    "type": "number",
+    "unit": "mins",
+    "col": "",
+    "std": "",
+    "req": false,
+    "hint": "",
+    "span": 1
+   },
+   {
+    "name": "Downtime Machine",
+    "label": "Downtime Machine",
+    "type": "choice",
+    "unit": "",
+    "col": "",
+    "std": "",
+    "req": true,
+    "hint": "",
+    "span": 4,
+    "options": [
+     "Decrater",
+     "Bottle washer",
+     "EBI (Omnivision III)",
+     "Filler",
+     "Crowner",
+     "Pasteurizer",
+     "Labeller",
+     "Crater",
+     "Palletiser / depalletiser",
+     "Conveyors",
+     "Crate washer",
+     "Utilities (steam, air, CO₂, power)",
+     "Other"
+    ]
+   },
+   {
+    "name": "Details",
+    "label": "Details (what happened, what was done)",
+    "type": "long",
+    "unit": "",
+    "col": "",
+    "std": "",
+    "req": false,
+    "hint": "",
+    "span": 4
+   },
+   {
+    "name": "Operator",
+    "label": "Operator",
+    "type": "text",
+    "unit": "",
+    "col": "",
+    "std": "",
+    "req": true,
+    "hint": "",
+    "span": 2
+   }
+  ],
+  "short": "Downtime",
+  "doc": "GR-PAC-R04",
+  "target": {
+   "file": "CBG Supply Chain Hub/04 Packaging/CBG_Filler_Downtime_2026.xlsx",
+   "table": "tblFillerDowntime"
+  },
+  "auto": [
+   [
+    "Time Lost (mins)",
+    "mins",
+    "Clock Start",
+    "Clock Stop"
+   ]
+  ]
+ },
+ {
+  "key": "pac_washer",
+  "code": "PWS",
+  "dept": "Packaging",
+  "title": "Washer Data Sheet",
+  "desc": "GR-PAC-R10 rev 05. One entry per hourly check; additions, water meter and condensate on the last check of the shift.",
+  "fields": [
+   {
+    "type": "section",
+    "n": "",
+    "name": "Hourly check",
+    "hint": "One entry per hour",
+    "cols": 4,
+    "note": ""
+   },
+   {
+    "name": "Date",
+    "label": "Date",
+    "type": "date",
+    "unit": "",
+    "col": "",
+    "std": "",
+    "req": true,
+    "hint": "",
+    "span": 1
+   },
+   {
+    "name": "Check Time",
+    "label": "Time of check",
+    "type": "time",
+    "unit": "",
+    "col": "",
+    "std": "",
+    "req": true,
+    "hint": "",
+    "span": 1
+   },
+   {
+    "name": "Shift",
+    "label": "Shift",
+    "type": "choice",
+    "unit": "",
+    "col": "",
+    "std": "",
+    "req": true,
+    "hint": "",
+    "span": 2,
+    "options": [
+     "Shift 1 (12am–7am)",
+     "Shift 2 (7am–3pm)",
+     "Shift 3 (3pm–12am)"
+    ]
+   },
+   {
+    "name": "Product",
+    "label": "Product",
+    "type": "choice",
+    "unit": "",
+    "col": "",
+    "std": "",
+    "req": true,
+    "hint": "",
+    "span": 4,
+    "options": [
+     "Carib",
+     "Stag",
+     "Star Malt",
+     "Malta Carib",
+     "Carlsberg",
+     "Guinness",
+     "Vitamalt",
+     "Maximalt",
+     "Mackeson",
+     "Shandy",
+     "Other"
+    ]
+   },
+   {
+    "type": "section",
+    "n": "1",
+    "name": "Speed and tanks",
+    "hint": "",
+    "cols": 4,
+    "note": ""
+   },
+   {
+    "name": "Washer Speed (drops/min)",
+    "label": "Washer speed",
+    "type": "number",
+    "unit": "drops/min",
+    "col": "",
+    "std": "",
+    "req": false,
+    "hint": "",
+    "span": 1
+   },
+   {
+    "name": "Pre Soak (kg/cm²)",
+    "label": "Pre soak",
+    "type": "number",
+    "unit": "kg/cm²",
+    "col": "",
+    "std": "1.5",
+    "req": false,
+    "hint": "",
+    "span": 1
+   },
+   {
+    "name": "Tank 1 Temp (°C)",
+    "label": "Tank 1 temp",
+    "type": "number",
+    "unit": "°C",
+    "col": "",
+    "std": "70–75",
+    "req": false,
+    "hint": "",
+    "span": 1
+   },
+   {
+    "name": "Tank 2 Temp (°C)",
+    "label": "Tank 2 temp",
+    "type": "number",
+    "unit": "°C",
+    "col": "",
+    "std": "75–80",
+    "req": false,
+    "hint": "",
+    "span": 1
+   },
+   {
+    "name": "Tank 3 Temp (°C)",
+    "label": "Tank 3 temp",
+    "type": "number",
+    "unit": "°C",
+    "col": "",
+    "std": "70–75",
+    "req": false,
+    "hint": "",
+    "span": 1
+   },
+   {
+    "name": "Tank 1 Pressure (psi)",
+    "label": "Tank 1 pressure",
+    "type": "number",
+    "unit": "psi",
+    "col": "",
+    "std": "15",
+    "req": false,
+    "hint": "",
+    "span": 1
+   },
+   {
+    "name": "Tank 2 Pressure (psi)",
+    "label": "Tank 2 pressure",
+    "type": "number",
+    "unit": "psi",
+    "col": "",
+    "std": "15",
+    "req": false,
+    "hint": "",
+    "span": 1
+   },
+   {
+    "name": "Tank 3 Pressure (psi)",
+    "label": "Tank 3 pressure",
+    "type": "number",
+    "unit": "psi",
+    "col": "",
+    "std": "15",
+    "req": false,
+    "hint": "",
+    "span": 1
+   },
+   {
+    "name": "Tank 1 Level (cm)",
+    "label": "Tank 1 level",
+    "type": "number",
+    "unit": "cm",
+    "col": "",
+    "std": "276",
+    "req": false,
+    "hint": "",
+    "span": 1
+   },
+   {
+    "name": "Tank 2 Level (cm)",
+    "label": "Tank 2 level",
+    "type": "number",
+    "unit": "cm",
+    "col": "",
+    "std": "276",
+    "req": false,
+    "hint": "",
+    "span": 1
+   },
+   {
+    "name": "Tank 3 Level (cm)",
+    "label": "Tank 3 level",
+    "type": "number",
+    "unit": "cm",
+    "col": "",
+    "std": "276",
+    "req": false,
+    "hint": "",
+    "span": 1
+   },
+   {
+    "name": "Tank 1 Caustic Strength (%)",
+    "label": "Tank 1 caustic strength",
+    "type": "number",
+    "unit": "%",
+    "col": "",
+    "std": "2.5",
+    "req": false,
+    "hint": "",
+    "span": 1
+   },
+   {
+    "name": "Tank 2 Caustic Strength (%)",
+    "label": "Tank 2 caustic strength",
+    "type": "number",
+    "unit": "%",
+    "col": "",
+    "std": "2.5",
+    "req": false,
+    "hint": "",
+    "span": 1
+   },
+   {
+    "name": "Tank 3 Caustic Strength (%)",
+    "label": "Tank 3 caustic strength",
+    "type": "number",
+    "unit": "%",
+    "col": "",
+    "std": "2.1",
+    "req": false,
+    "hint": "",
+    "span": 1
+   },
+   {
+    "name": "Tank 1 Jets Aligned",
+    "label": "Tank 1 Jets Aligned",
+    "type": "choice",
+    "unit": "",
+    "col": "",
+    "std": "",
+    "req": false,
+    "hint": "",
+    "span": 1,
+    "options": [
+     "Yes",
+     "No"
+    ]
+   },
+   {
+    "name": "Tank 2 Jets Aligned",
+    "label": "Tank 2 Jets Aligned",
+    "type": "choice",
+    "unit": "",
+    "col": "",
+    "std": "",
+    "req": false,
+    "hint": "",
+    "span": 1,
+    "options": [
+     "Yes",
+     "No"
+    ]
+   },
+   {
+    "name": "Tank 3 Jets Aligned",
+    "label": "Tank 3 Jets Aligned",
+    "type": "choice",
+    "unit": "",
+    "col": "",
+    "std": "",
+    "req": false,
+    "hint": "",
+    "span": 1,
+    "options": [
+     "Yes",
+     "No"
+    ]
+   },
+   {
+    "type": "section",
+    "n": "2",
+    "name": "Rinse, air and steam",
+    "hint": "",
+    "cols": 4,
+    "note": ""
+   },
+   {
+    "name": "Pre Rinse 1 Pressure (kg/cm²)",
+    "label": "Pre rinse 1 pressure",
+    "type": "number",
+    "unit": "kg/cm²",
+    "col": "",
+    "std": "1.5",
+    "req": false,
+    "hint": "",
+    "span": 1
+   },
+   {
+    "name": "Pre Rinse 2 Pressure (kg/cm²)",
+    "label": "Pre rinse 2 pressure",
+    "type": "number",
+    "unit": "kg/cm²",
+    "col": "",
+    "std": "1.5",
+    "req": false,
+    "hint": "",
+    "span": 1
+   },
+   {
+    "name": "Final Rinse Level (cm)",
+    "label": "Final rinse level",
+    "type": "number",
+    "unit": "cm",
+    "col": "",
+    "std": "670",
+    "req": false,
+    "hint": "",
+    "span": 1
+   },
+   {
+    "name": "Final Rinse Pressure (kg/cm²)",
+    "label": "Final rinse pressure",
+    "type": "number",
+    "unit": "kg/cm²",
+    "col": "",
+    "std": "0.7–1",
+    "req": false,
+    "hint": "",
+    "span": 1
+   },
+   {
+    "name": "Final Rinse Flow Meter (l/h)",
+    "label": "Final rinse flow meter",
+    "type": "number",
+    "unit": "l/h",
+    "col": "",
+    "std": "3500",
+    "req": false,
+    "hint": "",
+    "span": 1
+   },
+   {
+    "name": "Pre Rinse Jets Aligned",
+    "label": "Pre Rinse Jets Aligned",
+    "type": "choice",
+    "unit": "",
+    "col": "",
+    "std": "",
+    "req": false,
+    "hint": "",
+    "span": 1,
+    "options": [
+     "Yes",
+     "No"
+    ]
+   },
+   {
+    "name": "Final Rinse Jets Aligned",
+    "label": "Final Rinse Jets Aligned",
+    "type": "choice",
+    "unit": "",
+    "col": "",
+    "std": "",
+    "req": false,
+    "hint": "",
+    "span": 1,
+    "options": [
+     "Yes",
+     "No"
+    ]
+   },
+   {
+    "name": "Main Air Intake (psi)",
+    "label": "Main air intake",
+    "type": "number",
+    "unit": "psi",
+    "col": "",
+    "std": "98–100",
+    "req": false,
+    "hint": "",
+    "span": 1
+   },
+   {
+    "name": "Main Steam Intake Pressure (bar)",
+    "label": "Main steam intake pressure",
+    "type": "number",
+    "unit": "bar",
+    "col": "",
+    "std": "3.5",
+    "req": false,
+    "hint": "",
+    "span": 1
+   },
+   {
+    "type": "section",
+    "n": "3",
+    "name": "End of shift",
+    "hint": "Fill on the last check of the shift",
+    "cols": 4,
+    "note": ""
+   },
+   {
+    "name": "Time Loading Start",
+    "label": "Time Loading Start",
+    "type": "time",
+    "unit": "",
+    "col": "",
+    "std": "",
+    "req": false,
+    "hint": "",
+    "span": 1
+   },
+   {
+    "name": "Time Washer Empty",
+    "label": "Time Washer Empty",
+    "type": "time",
+    "unit": "",
+    "col": "",
+    "std": "",
+    "req": false,
+    "hint": "",
+    "span": 1
+   },
+   {
+    "type": "grid",
+    "name": "Additions",
+    "hint": "",
+    "fmt": "{row} – {col}",
+    "rows": [
+     {
+      "name": "Leraplex NC",
+      "hint": ""
+     },
+     {
+      "name": "Stabilon Plus",
+      "hint": ""
+     }
+    ],
+    "cols": [
+     {
+      "name": "Tank",
+      "type": "text"
+     },
+     {
+      "name": "Added",
+      "type": "choice",
+      "options": [
+       "Yes",
+       "No"
+      ]
+     },
+     {
+      "name": "Time",
+      "type": "time"
+     }
+    ]
+   },
+   {
+    "name": "Water Meter Start (m³)",
+    "label": "Water meter start",
+    "type": "number",
+    "unit": "m³",
+    "col": "",
+    "std": "",
+    "req": false,
+    "hint": "",
+    "span": 1
+   },
+   {
+    "name": "Water Meter End (m³)",
+    "label": "Water meter end",
+    "type": "number",
+    "unit": "m³",
+    "col": "",
+    "std": "",
+    "req": false,
+    "hint": "",
+    "span": 1
+   },
+   {
+    "name": "Caustic Tote in Dosing Station",
+    "label": "Caustic Tote in Dosing Station",
+    "type": "choice",
+    "unit": "",
+    "col": "",
+    "std": "",
+    "req": false,
+    "hint": "",
+    "span": 2,
+    "options": [
+     "Yes",
+     "No"
+    ]
+   },
+   {
+    "name": "Condensate Pump Working",
+    "label": "Condensate return: pump working",
+    "type": "choice",
+    "unit": "",
+    "col": "",
+    "std": "",
+    "req": false,
+    "hint": "",
+    "span": 2,
+    "options": [
+     "Yes",
+     "No"
+    ]
+   },
+   {
+    "name": "Condensate Overflow",
+    "label": "Condensate return: overflow",
+    "type": "choice",
+    "unit": "",
+    "col": "",
+    "std": "",
+    "req": false,
+    "hint": "",
+    "span": 2,
+    "options": [
+     "Yes",
+     "No"
+    ]
+   },
+   {
+    "type": "section",
+    "n": "4",
+    "name": "Sign-off",
+    "hint": "",
+    "cols": 4,
+    "note": ""
+   },
+   {
+    "name": "Operator",
+    "label": "Operator",
+    "type": "text",
+    "unit": "",
+    "col": "",
+    "std": "",
+    "req": true,
+    "hint": "",
+    "span": 2
+   },
+   {
+    "name": "Supervisor",
+    "label": "Supervisor",
+    "type": "text",
+    "unit": "",
+    "col": "",
+    "std": "",
+    "req": false,
+    "hint": "",
+    "span": 2
+   }
+  ],
+  "short": "Washer",
+  "doc": "GR-PAC-R10",
+  "target": {
+   "file": "CBG Supply Chain Hub/04 Packaging/CBG_Washer_Data_2026.xlsx",
+   "table": "tblWasher"
+  }
+ },
+ {
+  "key": "pac_ebi",
+  "code": "PEB",
+  "dept": "Packaging",
+  "title": "EBI Data Sheet",
+  "desc": "GR-PAC-R12, double and triple shift. One entry per hourly check: test bottles, reject rates and counts.",
+  "fields": [
+   {
+    "type": "section",
+    "n": "",
+    "name": "Hourly check",
+    "hint": "One entry per hour",
+    "cols": 4,
+    "note": ""
+   },
+   {
+    "name": "Date",
+    "label": "Date",
+    "type": "date",
+    "unit": "",
+    "col": "",
+    "std": "",
+    "req": true,
+    "hint": "",
+    "span": 1
+   },
+   {
+    "name": "Check Time",
+    "label": "Time of check",
+    "type": "time",
+    "unit": "",
+    "col": "",
+    "std": "",
+    "req": true,
+    "hint": "",
+    "span": 1
+   },
+   {
+    "name": "Shift",
+    "label": "Shift",
+    "type": "choice",
+    "unit": "",
+    "col": "",
+    "std": "",
+    "req": true,
+    "hint": "",
+    "span": 2,
+    "options": [
+     "Shift 1 (12am–7am)",
+     "Shift 2 (7am–3pm)",
+     "Shift 3 (3pm–12am)"
+    ]
+   },
+   {
+    "name": "Product",
+    "label": "Product",
+    "type": "choice",
+    "unit": "",
+    "col": "",
+    "std": "",
+    "req": true,
+    "hint": "",
+    "span": 4,
+    "options": [
+     "Carib",
+     "Stag",
+     "Star Malt",
+     "Malta Carib",
+     "Carlsberg",
+     "Guinness",
+     "Vitamalt",
+     "Maximalt",
+     "Mackeson",
+     "Shandy",
+     "Other"
+    ]
+   },
+   {
+    "name": "Bottle Type",
+    "label": "Bottle Type",
+    "type": "text",
+    "unit": "",
+    "col": "",
+    "std": "",
+    "req": false,
+    "hint": "",
+    "span": 2
+   },
+   {
+    "type": "section",
+    "n": "1",
+    "name": "Test bottle programme",
+    "hint": "",
+    "cols": 4,
+    "note": ""
+   },
+   {
+    "type": "grid",
+    "name": "Test bottles",
+    "hint": "",
+    "fmt": "Test {row}",
+    "rows": [
+     {
+      "name": "Bottle 1",
+      "hint": ""
+     },
+     {
+      "name": "Bottle 2",
+      "hint": ""
+     },
+     {
+      "name": "Bottle 3",
+      "hint": ""
+     },
+     {
+      "name": "Bottle 4",
+      "hint": ""
+     },
+     {
+      "name": "Sidewall 2",
+      "hint": ""
+     },
+     {
+      "name": "Bottle 5",
+      "hint": ""
+     }
+    ],
+    "cols": [
+     {
+      "name": "Result",
+      "type": "choice",
+      "options": [
+       "Pass",
+       "Fail"
+      ]
+     }
+    ]
+   },
+   {
+    "type": "section",
+    "n": "2",
+    "name": "Production statistics",
+    "hint": "Reject rate per inspection",
+    "cols": 4,
+    "note": ""
+   },
+   {
+    "type": "grid",
+    "name": "Reject rates",
+    "hint": "",
+    "fmt": "{row} – {col}",
+    "rows": [
+     {
+      "name": "Base",
+      "hint": "target 3%"
+     },
+     {
+      "name": "Inner Sidewall",
+      "hint": "target 0.9%"
+     },
+     {
+      "name": "Neck Finish",
+      "hint": "target 1%"
+     },
+     {
+      "name": "Outer Side Wall",
+      "hint": "target 3%"
+     },
+     {
+      "name": "HF Caustic",
+      "hint": "target 0.1%"
+     },
+     {
+      "name": "IR Residual Liquid",
+      "hint": "target 0.1%"
+     }
+    ],
+    "cols": [
+     {
+      "name": "Reject rate (%)",
+      "type": "number"
+     }
+    ]
+   },
+   {
+    "name": "Total Infeed",
+    "label": "Total Infeed",
+    "type": "number",
+    "unit": "",
+    "col": "",
+    "std": "",
+    "req": false,
+    "hint": "",
+    "span": 1
+   },
+   {
+    "name": "Total Rejects",
+    "label": "Total Rejects",
+    "type": "number",
+    "unit": "",
+    "col": "",
+    "std": "",
+    "req": false,
+    "hint": "",
+    "span": 1
+   },
+   {
+    "name": "% Total Rejects",
+    "label": "% Total Rejects",
+    "type": "number",
+    "unit": "%",
+    "col": "",
+    "std": "",
+    "req": false,
+    "hint": "Worked out for you",
+    "span": 1
+   },
+   {
+    "name": "Total Conveyed to Filler",
+    "label": "Total Conveyed to Filler",
+    "type": "number",
+    "unit": "",
+    "col": "",
+    "std": "",
+    "req": false,
+    "hint": "",
+    "span": 1
+   },
+   {
+    "type": "section",
+    "n": "3",
+    "name": "End of shift",
+    "hint": "Fill on the last check of the shift",
+    "cols": 4,
+    "note": ""
+   },
+   {
+    "type": "grid",
+    "name": "Shift totals",
+    "hint": "",
+    "fmt": "Shift {row} – {col}",
+    "rows": [
+     {
+      "name": "Product 1",
+      "hint": ""
+     },
+     {
+      "name": "Product 2",
+      "hint": ""
+     }
+    ],
+    "cols": [
+     {
+      "name": "Product",
+      "type": "choice",
+      "options": [
+       "Carib",
+       "Stag",
+       "Star Malt",
+       "Malta Carib",
+       "Carlsberg",
+       "Guinness",
+       "Vitamalt",
+       "Maximalt",
+       "Mackeson",
+       "Shandy",
+       "Other"
+      ]
+     },
+     {
+      "name": "Bottle type",
+      "type": "text"
+     },
+     {
+      "name": "Total infeed",
+      "type": "number"
+     },
+     {
+      "name": "Total rejects",
+      "type": "number"
+     },
+     {
+      "name": "% total rejects",
+      "type": "number"
+     },
+     {
+      "name": "Total conveyed to filler",
+      "type": "number"
+     }
+    ]
+   },
+   {
+    "type": "section",
+    "n": "4",
+    "name": "Sign-off",
+    "hint": "",
+    "cols": 4,
+    "note": ""
+   },
+   {
+    "name": "Operator",
+    "label": "Operator",
+    "type": "text",
+    "unit": "",
+    "col": "",
+    "std": "",
+    "req": true,
+    "hint": "",
+    "span": 2
+   },
+   {
+    "name": "Supervisor",
+    "label": "Supervisor",
+    "type": "text",
+    "unit": "",
+    "col": "",
+    "std": "",
+    "req": false,
+    "hint": "",
+    "span": 2
+   },
+   {
+    "name": "Manager",
+    "label": "Manager",
+    "type": "text",
+    "unit": "",
+    "col": "",
+    "std": "",
+    "req": false,
+    "hint": "",
+    "span": 2
+   }
+  ],
+  "short": "EBI",
+  "doc": "GR-PAC-R12",
+  "target": {
+   "file": "CBG Supply Chain Hub/04 Packaging/CBG_EBI_Data_2026.xlsx",
+   "table": "tblEBI"
+  },
+  "auto": [
+   [
+    "% Total Rejects",
+    "pct",
+    "Total Rejects",
+    "Total Infeed"
+   ]
+  ]
+ },
+ {
+  "key": "pac_filler",
+  "code": "PFL",
+  "dept": "Packaging",
+  "title": "Filler Data Sheet",
+  "desc": "GR-PAC-R16 rev 3. One entry per hourly check; BBTs, filter and change-overs on the last check of the shift.",
+  "fields": [
+   {
+    "type": "section",
+    "n": "",
+    "name": "Hourly check",
+    "hint": "One entry per hour",
+    "cols": 4,
+    "note": ""
+   },
+   {
+    "name": "Date",
+    "label": "Date",
+    "type": "date",
+    "unit": "",
+    "col": "",
+    "std": "",
+    "req": true,
+    "hint": "",
+    "span": 1
+   },
+   {
+    "name": "Check Time",
+    "label": "Time of check",
+    "type": "time",
+    "unit": "",
+    "col": "",
+    "std": "",
+    "req": true,
+    "hint": "",
+    "span": 1
+   },
+   {
+    "name": "Shift",
+    "label": "Shift",
+    "type": "choice",
+    "unit": "",
+    "col": "",
+    "std": "",
+    "req": true,
+    "hint": "",
+    "span": 2,
+    "options": [
+     "Shift 1 (12am–7am)",
+     "Shift 2 (7am–3pm)",
+     "Shift 3 (3pm–12am)"
+    ]
+   },
+   {
+    "name": "Product",
+    "label": "Product",
+    "type": "choice",
+    "unit": "",
+    "col": "",
+    "std": "",
+    "req": true,
+    "hint": "",
+    "span": 4,
+    "options": [
+     "Carib",
+     "Stag",
+     "Star Malt",
+     "Malta Carib",
+     "Carlsberg",
+     "Guinness",
+     "Vitamalt",
+     "Maximalt",
+     "Mackeson",
+     "Shandy",
+     "Other"
+    ]
+   },
+   {
+    "type": "section",
+    "n": "1",
+    "name": "Filler readings",
+    "hint": "",
+    "cols": 4,
+    "note": ""
+   },
+   {
+    "name": "Downtime Clock Time",
+    "label": "Downtime Clock Time",
+    "type": "number",
+    "unit": "",
+    "col": "",
+    "std": "",
+    "req": false,
+    "hint": "",
+    "span": 1
+   },
+   {
+    "name": "Speed (BPH)",
+    "label": "Speed",
+    "type": "number",
+    "unit": "BPH",
+    "col": "",
+    "std": "",
+    "req": false,
+    "hint": "",
+    "span": 1
+   },
+   {
+    "name": "Counter Press",
+    "label": "Counter Press",
+    "type": "number",
+    "unit": "",
+    "col": "",
+    "std": "",
+    "req": false,
+    "hint": "",
+    "span": 1
+   },
+   {
+    "name": "Control Press",
+    "label": "Control Press",
+    "type": "number",
+    "unit": "",
+    "col": "",
+    "std": "",
+    "req": false,
+    "hint": "",
+    "span": 1
+   },
+   {
+    "name": "Set Counter Press",
+    "label": "Set Counter Press",
+    "type": "number",
+    "unit": "",
+    "col": "",
+    "std": "",
+    "req": false,
+    "hint": "",
+    "span": 1
+   },
+   {
+    "name": "Counter Figure",
+    "label": "Counter Figure",
+    "type": "number",
+    "unit": "",
+    "col": "",
+    "std": "",
+    "req": false,
+    "hint": "",
+    "span": 1
+   },
+   {
+    "name": "Fobber",
+    "label": "Fobber",
+    "type": "number",
+    "unit": "",
+    "col": "",
+    "std": "",
+    "req": false,
+    "hint": "",
+    "span": 1
+   },
+   {
+    "name": "Bottle Lift Pressure",
+    "label": "Bottle Lift Pressure",
+    "type": "number",
+    "unit": "",
+    "col": "",
+    "std": "",
+    "req": false,
+    "hint": "",
+    "span": 1
+   },
+   {
+    "name": "CO2 Flow Meter",
+    "label": "CO₂ flow meter",
+    "type": "number",
+    "unit": "",
+    "col": "",
+    "std": "",
+    "req": false,
+    "hint": "",
+    "span": 1
+   },
+   {
+    "name": "CO2 Flushing (kg/hr)",
+    "label": "CO₂ flushing",
+    "type": "number",
+    "unit": "kg/hr",
+    "col": "",
+    "std": "",
+    "req": false,
+    "hint": "",
+    "span": 1
+   },
+   {
+    "name": "CO2 Leak Check",
+    "label": "CO₂ leak check",
+    "type": "choice",
+    "unit": "",
+    "col": "",
+    "std": "",
+    "req": false,
+    "hint": "",
+    "span": 1,
+    "options": [
+     "Pass",
+     "Fail"
+    ]
+   },
+   {
+    "name": "Crimp Test",
+    "label": "Crimp Test",
+    "type": "choice",
+    "unit": "",
+    "col": "",
+    "std": "",
+    "req": false,
+    "hint": "",
+    "span": 1,
+    "options": [
+     "Pass",
+     "Fail"
+    ]
+   },
+   {
+    "name": "Product Temperature (°C)",
+    "label": "Product temperature",
+    "type": "number",
+    "unit": "°C",
+    "col": "",
+    "std": "",
+    "req": false,
+    "hint": "",
+    "span": 1
+   },
+   {
+    "type": "section",
+    "n": "2",
+    "name": "End of shift",
+    "hint": "Fill on the last check of the shift",
+    "cols": 4,
+    "note": ""
+   },
+   {
+    "name": "Downtime Clock Start",
+    "label": "Downtime Clock Start",
+    "type": "number",
+    "unit": "",
+    "col": "",
+    "std": "",
+    "req": false,
+    "hint": "",
+    "span": 1
+   },
+   {
+    "name": "Downtime Clock End",
+    "label": "Downtime Clock End",
+    "type": "number",
+    "unit": "",
+    "col": "",
+    "std": "",
+    "req": false,
+    "hint": "",
+    "span": 1
+   },
+   {
+    "name": "Downtime Clock Total",
+    "label": "Downtime Clock Total",
+    "type": "number",
+    "unit": "",
+    "col": "",
+    "std": "",
+    "req": false,
+    "hint": "",
+    "span": 1
+   },
+   {
+    "type": "grid",
+    "name": "BBTs",
+    "hint": "",
+    "fmt": "BBT line {row} – {col}",
+    "rows": [
+     {
+      "name": "1",
+      "hint": ""
+     },
+     {
+      "name": "2",
+      "hint": ""
+     },
+     {
+      "name": "3",
+      "hint": ""
+     },
+     {
+      "name": "4",
+      "hint": ""
+     },
+     {
+      "name": "5",
+      "hint": ""
+     },
+     {
+      "name": "6",
+      "hint": ""
+     },
+     {
+      "name": "7",
+      "hint": ""
+     },
+     {
+      "name": "8",
+      "hint": ""
+     }
+    ],
+    "cols": [
+     {
+      "name": "BBT No",
+      "type": "text"
+     },
+     {
+      "name": "BBT Vol (HLs)",
+      "type": "number"
+     },
+     {
+      "name": "Start Time",
+      "type": "time"
+     },
+     {
+      "name": "End Time",
+      "type": "time"
+     },
+     {
+      "name": "Bottling Time",
+      "type": "text"
+     },
+     {
+      "name": "BBT Remainder",
+      "type": "number"
+     }
+    ]
+   },
+   {
+    "name": "Bottle Counter",
+    "label": "Bottle Counter",
+    "type": "number",
+    "unit": "",
+    "col": "",
+    "std": "",
+    "req": false,
+    "hint": "",
+    "span": 1
+   },
+   {
+    "name": "Half Fills",
+    "label": "Half Fills",
+    "type": "number",
+    "unit": "",
+    "col": "",
+    "std": "",
+    "req": false,
+    "hint": "",
+    "span": 1
+   },
+   {
+    "name": "Fobber Cleaned",
+    "label": "Fobber Cleaned",
+    "type": "choice",
+    "unit": "",
+    "col": "",
+    "std": "",
+    "req": false,
+    "hint": "",
+    "span": 1,
+    "options": [
+     "Yes",
+     "No"
+    ]
+   },
+   {
+    "name": "Micro Sample Taken",
+    "label": "Micro Sample Taken",
+    "type": "choice",
+    "unit": "",
+    "col": "",
+    "std": "",
+    "req": false,
+    "hint": "",
+    "span": 1,
+    "options": [
+     "Yes",
+     "No"
+    ]
+   },
+   {
+    "name": "GAF Filter in Use",
+    "label": "GAF Filter in Use",
+    "type": "choice",
+    "unit": "",
+    "col": "",
+    "std": "",
+    "req": false,
+    "hint": "",
+    "span": 2,
+    "options": [
+     "1 micron",
+     "5 micron"
+    ]
+   },
+   {
+    "type": "grid",
+    "name": "Filler change over",
+    "hint": "",
+    "fmt": "Change over {row} – {col}",
+    "rows": [
+     {
+      "name": "1",
+      "hint": ""
+     },
+     {
+      "name": "2",
+      "hint": ""
+     }
+    ],
+    "cols": [
+     {
+      "name": "Product last bottled",
+      "type": "choice",
+      "options": [
+       "Carib",
+       "Stag",
+       "Star Malt",
+       "Malta Carib",
+       "Carlsberg",
+       "Guinness",
+       "Vitamalt",
+       "Maximalt",
+       "Mackeson",
+       "Shandy",
+       "Other"
+      ]
+     },
+     {
+      "name": "Product to be bottled",
+      "type": "choice",
+      "options": [
+       "Carib",
+       "Stag",
+       "Star Malt",
+       "Malta Carib",
+       "Carlsberg",
+       "Guinness",
+       "Vitamalt",
+       "Maximalt",
+       "Mackeson",
+       "Shandy",
+       "Other"
+      ]
+     },
+     {
+      "name": "Time filler stopped",
+      "type": "time"
+     },
+     {
+      "name": "Change over completed",
+      "type": "time"
+     },
+     {
+      "name": "Filler resumed production",
+      "type": "time"
+     },
+     {
+      "name": "Total change over time (mins)",
+      "type": "number"
+     }
+    ]
+   },
+   {
+    "type": "section",
+    "n": "3",
+    "name": "Sign-off",
+    "hint": "",
+    "cols": 4,
+    "note": ""
+   },
+   {
+    "name": "Operator",
+    "label": "Operator",
+    "type": "text",
+    "unit": "",
+    "col": "",
+    "std": "",
+    "req": true,
+    "hint": "",
+    "span": 2
+   },
+   {
+    "name": "Supervisor",
+    "label": "Supervisor",
+    "type": "text",
+    "unit": "",
+    "col": "",
+    "std": "",
+    "req": false,
+    "hint": "",
+    "span": 2
+   }
+  ],
+  "short": "Filler",
+  "doc": "GR-PAC-R16",
+  "target": {
+   "file": "CBG Supply Chain Hub/04 Packaging/CBG_Filler_Data_2026.xlsx",
+   "table": "tblFiller"
+  }
+ },
+ {
+  "key": "pac_pasteurizer",
+  "code": "PPS",
+  "dept": "Packaging",
+  "title": "Pasteurizer Data Sheet",
+  "desc": "GR-PAC-R22 rev 5. One entry per hourly check of the eight zones; settings, water additions and overflows as they happen.",
+  "fields": [
+   {
+    "type": "section",
+    "n": "",
+    "name": "Hourly check",
+    "hint": "One entry per hour",
+    "cols": 4,
+    "note": ""
+   },
+   {
+    "name": "Date",
+    "label": "Date",
+    "type": "date",
+    "unit": "",
+    "col": "",
+    "std": "",
+    "req": true,
+    "hint": "",
+    "span": 1
+   },
+   {
+    "name": "Check Time",
+    "label": "Time of check",
+    "type": "time",
+    "unit": "",
+    "col": "",
+    "std": "",
+    "req": true,
+    "hint": "",
+    "span": 1
+   },
+   {
+    "name": "Shift",
+    "label": "Shift",
+    "type": "choice",
+    "unit": "",
+    "col": "",
+    "std": "",
+    "req": true,
+    "hint": "",
+    "span": 2,
+    "options": [
+     "Shift 1 (12am–7am)",
+     "Shift 2 (7am–3pm)",
+     "Shift 3 (3pm–12am)"
+    ]
+   },
+   {
+    "name": "Product",
+    "label": "Product",
+    "type": "choice",
+    "unit": "",
+    "col": "",
+    "std": "",
+    "req": true,
+    "hint": "",
+    "span": 4,
+    "options": [
+     "Carib",
+     "Stag",
+     "Star Malt",
+     "Malta Carib",
+     "Carlsberg",
+     "Guinness",
+     "Vitamalt",
+     "Maximalt",
+     "Mackeson",
+     "Shandy",
+     "Other"
+    ]
+   },
+   {
+    "type": "section",
+    "n": "1",
+    "name": "Zone readings",
+    "hint": "T = temperature (°C) · P = pressure (psi) · L = level",
+    "cols": 4,
+    "note": ""
+   },
+   {
+    "type": "grid",
+    "name": "Zones",
+    "hint": "",
+    "fmt": "{row} – {col}",
+    "rows": [
+     {
+      "name": "Heating 1",
+      "hint": ""
+     },
+     {
+      "name": "Heating 2",
+      "hint": ""
+     },
+     {
+      "name": "Heating 3",
+      "hint": ""
+     },
+     {
+      "name": "SuperHeat",
+      "hint": ""
+     },
+     {
+      "name": "Pasteurize",
+      "hint": ""
+     },
+     {
+      "name": "Cooling 1",
+      "hint": ""
+     },
+     {
+      "name": "Cooling 2",
+      "hint": ""
+     },
+     {
+      "name": "Cooling 3",
+      "hint": ""
+     }
+    ],
+    "cols": [
+     {
+      "name": "T (°C)",
+      "type": "number"
+     },
+     {
+      "name": "P (psi)",
+      "type": "number"
+     },
+     {
+      "name": "L",
+      "type": "choice",
+      "options": [
+       "High",
+       "Medium",
+       "Low"
+      ]
+     }
+    ]
+   },
+   {
+    "type": "section",
+    "n": "2",
+    "name": "Settings and counters",
+    "hint": "Fill when set, changed or at end of shift",
+    "cols": 4,
+    "note": ""
+   },
+   {
+    "name": "Pre Heat Set At",
+    "label": "Pre Heat Set At",
+    "type": "number",
+    "unit": "",
+    "col": "",
+    "std": "",
+    "req": false,
+    "hint": "",
+    "span": 1
+   },
+   {
+    "name": "Super Heat Set At",
+    "label": "Super Heat Set At",
+    "type": "number",
+    "unit": "",
+    "col": "",
+    "std": "",
+    "req": false,
+    "hint": "",
+    "span": 1
+   },
+   {
+    "name": "Pasteurizer Zone Set At",
+    "label": "Pasteurizer Zone Set At",
+    "type": "number",
+    "unit": "",
+    "col": "",
+    "std": "",
+    "req": false,
+    "hint": "",
+    "span": 1
+   },
+   {
+    "name": "Cooling Set At",
+    "label": "Cooling Set At",
+    "type": "number",
+    "unit": "",
+    "col": "",
+    "std": "",
+    "req": false,
+    "hint": "",
+    "span": 1
+   },
+   {
+    "name": "Discharge Temp",
+    "label": "Discharge Temp",
+    "type": "number",
+    "unit": "",
+    "col": "",
+    "std": "",
+    "req": false,
+    "hint": "",
+    "span": 1
+   },
+   {
+    "name": "Half Filled",
+    "label": "Half Filled",
+    "type": "number",
+    "unit": "",
+    "col": "",
+    "std": "",
+    "req": false,
+    "hint": "",
+    "span": 1
+   },
+   {
+    "name": "Line Counter",
+    "label": "Line Counter",
+    "type": "number",
+    "unit": "",
+    "col": "",
+    "std": "",
+    "req": false,
+    "hint": "",
+    "span": 1
+   },
+   {
+    "name": "Labeler Counter",
+    "label": "Labeler Counter",
+    "type": "number",
+    "unit": "",
+    "col": "",
+    "std": "",
+    "req": false,
+    "hint": "",
+    "span": 1
+   },
+   {
+    "name": "Start Charging At",
+    "label": "Start Charging At",
+    "type": "time",
+    "unit": "",
+    "col": "",
+    "std": "",
+    "req": false,
+    "hint": "",
+    "span": 1
+   },
+   {
+    "name": "Machine Empty At",
+    "label": "Machine Empty At",
+    "type": "time",
+    "unit": "",
+    "col": "",
+    "std": "",
+    "req": false,
+    "hint": "",
+    "span": 1
+   },
+   {
+    "type": "section",
+    "n": "3",
+    "name": "Water",
+    "hint": "End of shift",
+    "cols": 4,
+    "note": ""
+   },
+   {
+    "type": "grid",
+    "name": "Water additions",
+    "hint": "",
+    "fmt": "Water addition {row} – {col}",
+    "rows": [
+     {
+      "name": "1",
+      "hint": ""
+     },
+     {
+      "name": "2",
+      "hint": ""
+     },
+     {
+      "name": "3",
+      "hint": ""
+     },
+     {
+      "name": "4",
+      "hint": ""
+     },
+     {
+      "name": "5",
+      "hint": ""
+     }
+    ],
+    "cols": [
+     {
+      "name": "Tank No",
+      "type": "text"
+     },
+     {
+      "name": "Time added",
+      "type": "time"
+     },
+     {
+      "name": "Mins added",
+      "type": "number"
+     }
+    ]
+   },
+   {
+    "type": "grid",
+    "name": "Overflow monitoring",
+    "hint": "",
+    "fmt": "Overflow {row} – {col}",
+    "rows": [
+     {
+      "name": "1",
+      "hint": ""
+     },
+     {
+      "name": "2",
+      "hint": ""
+     },
+     {
+      "name": "3",
+      "hint": ""
+     },
+     {
+      "name": "4",
+      "hint": ""
+     },
+     {
+      "name": "5",
+      "hint": ""
+     },
+     {
+      "name": "6",
+      "hint": ""
+     }
+    ],
+    "cols": [
+     {
+      "name": "Time",
+      "type": "time"
+     },
+     {
+      "name": "Tank",
+      "type": "text"
+     }
+    ]
+   },
+   {
+    "name": "Water Start",
+    "label": "Water Start",
+    "type": "number",
+    "unit": "",
+    "col": "",
+    "std": "",
+    "req": false,
+    "hint": "",
+    "span": 1
+   },
+   {
+    "name": "Water End",
+    "label": "Water End",
+    "type": "number",
+    "unit": "",
+    "col": "",
+    "std": "",
+    "req": false,
+    "hint": "",
+    "span": 1
+   },
+   {
+    "type": "section",
+    "n": "4",
+    "name": "Sign-off",
+    "hint": "",
+    "cols": 4,
+    "note": ""
+   },
+   {
+    "name": "Operator",
+    "label": "Operator",
+    "type": "text",
+    "unit": "",
+    "col": "",
+    "std": "",
+    "req": true,
+    "hint": "",
+    "span": 2
+   },
+   {
+    "name": "Supervisor",
+    "label": "Supervisor",
+    "type": "text",
+    "unit": "",
+    "col": "",
+    "std": "",
+    "req": false,
+    "hint": "",
+    "span": 2
+   }
+  ],
+  "short": "Pasteurizer",
+  "doc": "GR-PAC-R22",
+  "target": {
+   "file": "CBG Supply Chain Hub/04 Packaging/CBG_Pasteurizer_Data_2026.xlsx",
+   "table": "tblPasteurizer"
+  }
+ },
+ {
+  "key": "pac_crates",
+  "code": "PCR",
+  "dept": "Packaging",
+  "title": "Crate Removal Log",
+  "desc": "GR-PAC-R29. One entry per day: broken crates removed and soiled crates sent to Powerwash.",
+  "fields": [
+   {
+    "type": "section",
+    "n": "",
+    "name": "Crate removal",
+    "hint": "One entry per day",
+    "cols": 4,
+    "note": ""
+   },
+   {
+    "name": "Date",
+    "label": "Date",
+    "type": "date",
+    "unit": "",
+    "col": "",
+    "std": "",
+    "req": true,
+    "hint": "",
+    "span": 1
+   },
+   {
+    "name": "Broken Crates Removed",
+    "label": "Number of broken crates removed",
+    "type": "number",
+    "unit": "",
+    "col": "",
+    "std": "",
+    "req": false,
+    "hint": "",
+    "span": 1
+   },
+   {
+    "name": "Where Broken",
+    "label": "Where Broken",
+    "type": "choice",
+    "unit": "",
+    "col": "",
+    "std": "",
+    "req": false,
+    "hint": "",
+    "span": 2,
+    "options": [
+     "Inside",
+     "Outside"
+    ]
+   },
+   {
+    "name": "Broken Received By",
+    "label": "Received by supervisor/manager for disposal",
+    "type": "text",
+    "unit": "",
+    "col": "",
+    "std": "",
+    "req": false,
+    "hint": "",
+    "span": 2
+   },
+   {
+    "name": "Soiled Crates",
+    "label": "Number of soiled crates",
+    "type": "number",
+    "unit": "",
+    "col": "",
+    "std": "",
+    "req": false,
+    "hint": "",
+    "span": 1
+   },
+   {
+    "name": "Type of Soiling",
+    "label": "Type of soiling (mud, paint, concrete…)",
+    "type": "text",
+    "unit": "",
+    "col": "",
+    "std": "",
+    "req": false,
+    "hint": "",
+    "span": 2
+   },
+   {
+    "name": "Sent to Powerwash",
+    "label": "Number sent to Powerwash",
+    "type": "number",
+    "unit": "",
+    "col": "",
+    "std": "",
+    "req": false,
+    "hint": "",
+    "span": 1
+   },
+   {
+    "name": "Powerwash Received By",
+    "label": "Received by supervisor/manager for Powerwash",
+    "type": "text",
+    "unit": "",
+    "col": "",
+    "std": "",
+    "req": false,
+    "hint": "",
+    "span": 2
+   },
+   {
+    "name": "Operator",
+    "label": "Operator",
+    "type": "text",
+    "unit": "",
+    "col": "",
+    "std": "",
+    "req": true,
+    "hint": "",
+    "span": 2
+   },
+   {
+    "name": "Comments",
+    "label": "Comments / notes",
+    "type": "long",
+    "unit": "",
+    "col": "",
+    "std": "",
+    "req": false,
+    "hint": "",
+    "span": 4
+   }
+  ],
+  "short": "Crates",
+  "doc": "GR-PAC-R29",
+  "target": {
+   "file": "CBG Supply Chain Hub/04 Packaging/CBG_Crate_Removal_2026.xlsx",
+   "table": "tblCrateRemoval"
+  }
+ },
+ {
+  "key": "pac_sighter",
+  "code": "PSG",
+  "dept": "Packaging",
+  "title": "Manual Sighter Log",
+  "desc": "GR-PAC-R36, EBI false passes. One entry per check by the manual sighter.",
+  "fields": [
+   {
+    "type": "section",
+    "n": "",
+    "name": "EBI false passes",
+    "hint": "One entry per check",
+    "cols": 4,
+    "note": "Bottles the EBI passed that the sighter caught."
+   },
+   {
+    "name": "Date",
+    "label": "Date",
+    "type": "date",
+    "unit": "",
+    "col": "",
+    "std": "",
+    "req": true,
+    "hint": "",
+    "span": 1
+   },
+   {
+    "name": "Time",
+    "label": "Time",
+    "type": "time",
+    "unit": "",
+    "col": "",
+    "std": "",
+    "req": true,
+    "hint": "",
+    "span": 1
+   },
+   {
+    "name": "Product",
+    "label": "Product",
+    "type": "choice",
+    "unit": "",
+    "col": "",
+    "std": "",
+    "req": true,
+    "hint": "",
+    "span": 2,
+    "options": [
+     "Carib",
+     "Stag",
+     "Star Malt",
+     "Malta Carib",
+     "Carlsberg",
+     "Guinness",
+     "Vitamalt",
+     "Maximalt",
+     "Mackeson",
+     "Shandy",
+     "Other"
+    ]
+   },
+   {
+    "name": "Chip Head",
+    "label": "Chip head",
+    "type": "number",
+    "unit": "",
+    "col": "",
+    "std": "",
+    "req": false,
+    "hint": "",
+    "span": 1
+   },
+   {
+    "name": "Dirty",
+    "label": "Dirty",
+    "type": "number",
+    "unit": "",
+    "col": "",
+    "std": "",
+    "req": false,
+    "hint": "",
+    "span": 1
+   },
+   {
+    "name": "Foreign Object",
+    "label": "Foreign object",
+    "type": "number",
+    "unit": "",
+    "col": "",
+    "std": "",
+    "req": false,
+    "hint": "",
+    "span": 1
+   },
+   {
+    "name": "Incorrect Bottle",
+    "label": "Incorrect bottle",
+    "type": "number",
+    "unit": "",
+    "col": "",
+    "std": "",
+    "req": false,
+    "hint": "",
+    "span": 1
+   },
+   {
+    "name": "Total Bottles Detected",
+    "label": "Total # of bottles detected",
+    "type": "number",
+    "unit": "",
+    "col": "",
+    "std": "",
+    "req": false,
+    "hint": "Worked out for you",
+    "span": 1
+   },
+   {
+    "name": "Comments / Action Taken",
+    "label": "Comments / action taken",
+    "type": "long",
+    "unit": "",
+    "col": "",
+    "std": "",
+    "req": false,
+    "hint": "",
+    "span": 4
+   },
+   {
+    "name": "Sighter",
+    "label": "Sighter",
+    "type": "text",
+    "unit": "",
+    "col": "",
+    "std": "",
+    "req": true,
+    "hint": "",
+    "span": 2
+   }
+  ],
+  "short": "Sighter",
+  "doc": "GR-PAC-R36",
+  "target": {
+   "file": "CBG Supply Chain Hub/04 Packaging/CBG_Manual_Sighter_2026.xlsx",
+   "table": "tblSighterLog"
+  },
+  "auto": [
+   [
+    "Total Bottles Detected",
+    "sum",
+    "Chip Head",
+    "Dirty",
+    "Foreign Object",
+    "Incorrect Bottle"
+   ]
   ]
  },
  {
@@ -4398,387 +7004,6 @@ window.CBG_FORMS = [
     "hint": "Meter faults, estimates, etc. (optional)"
    }
   ]
- },
- {
-  "key": "packaging",
-  "code": "PKG",
-  "dept": "Packaging",
-  "title": "Line Shift Report",
-  "desc": "Line supervisor completes at the end of every shift, one entry per line.",
-  "fields": [
-   {
-    "name": "Shift Date",
-    "type": "date",
-    "options": null,
-    "req": true,
-    "hint": ""
-   },
-   {
-    "name": "Shift",
-    "type": "choice",
-    "options": [
-     "Day",
-     "Evening",
-     "Night"
-    ],
-    "req": true,
-    "hint": ""
-   },
-   {
-    "name": "Line",
-    "type": "choice",
-    "options": [
-     "GBL Line 1",
-     "GBL Line 2",
-     "Can Line"
-    ],
-    "req": true,
-    "hint": ""
-   },
-   {
-    "name": "Supervisor",
-    "type": "text",
-    "options": null,
-    "req": true,
-    "hint": ""
-   },
-   {
-    "name": "Brand",
-    "type": "choice",
-    "options": [
-     "Carib Lager",
-     "Stag",
-     "Shandy Carib Ginger",
-     "Shandy Carib Sorrel",
-     "Malta Carib",
-     "Other"
-    ],
-    "req": true,
-    "hint": ""
-   },
-   {
-    "name": "Planned Time (min)",
-    "type": "number",
-    "options": null,
-    "req": true,
-    "hint": "Usually 480 for an 8-hour shift"
-   },
-   {
-    "name": "Cases Bottled",
-    "type": "number",
-    "options": null,
-    "req": true,
-    "hint": ""
-   },
-   {
-    "name": "Downtime (min)",
-    "type": "number",
-    "options": null,
-    "req": true,
-    "hint": "Total minutes the line was stopped. Enter 0 if none."
-   },
-   {
-    "name": "Main Downtime Cause",
-    "type": "choice",
-    "options": [
-     "None",
-     "Mechanical",
-     "Electrical",
-     "Changeover",
-     "Material Shortage",
-     "Quality Hold",
-     "Utilities",
-     "CIP / Cleaning",
-     "Other"
-    ],
-    "req": true,
-    "hint": "Choose None if there was no downtime"
-   },
-   {
-    "name": "Downtime Notes",
-    "type": "long",
-    "options": null,
-    "req": false,
-    "hint": "Optional"
-   }
-  ],
-  "rated": {
-   "GBL Line 1": 1500,
-   "GBL Line 2": 1200,
-   "Can Line": 1800
-  }
- },
- {
-  "key": "logistics",
-  "code": "LOG",
-  "dept": "Logistics",
-  "title": "Dispatch & Export Log",
-  "desc": "One entry per load leaving the plant.",
-  "fields": [
-   {
-    "name": "Dispatch Date",
-    "type": "date",
-    "options": null,
-    "req": true,
-    "hint": ""
-   },
-   {
-    "name": "Shipment Type",
-    "type": "choice",
-    "options": [
-     "Local Delivery",
-     "Export"
-    ],
-    "req": true,
-    "hint": ""
-   },
-   {
-    "name": "Customer / Destination",
-    "type": "text",
-    "options": null,
-    "req": true,
-    "hint": ""
-   },
-   {
-    "name": "Invoice / Order No",
-    "type": "text",
-    "options": null,
-    "req": true,
-    "hint": ""
-   },
-   {
-    "name": "Brand",
-    "type": "choice",
-    "options": [
-     "Carib Lager",
-     "Stag",
-     "Shandy Carib Ginger",
-     "Shandy Carib Sorrel",
-     "Malta Carib",
-     "Other"
-    ],
-    "req": true,
-    "hint": "If a load has several brands, submit one entry per brand"
-   },
-   {
-    "name": "Cases Dispatched",
-    "type": "number",
-    "options": null,
-    "req": true,
-    "hint": ""
-   },
-   {
-    "name": "Vehicle / Container No",
-    "type": "text",
-    "options": null,
-    "req": true,
-    "hint": ""
-   },
-   {
-    "name": "Dispatched By",
-    "type": "text",
-    "options": null,
-    "req": true,
-    "hint": ""
-   },
-   {
-    "name": "Comments",
-    "type": "long",
-    "options": null,
-    "req": false,
-    "hint": "Optional"
-   }
-  ]
- },
- {
-  "key": "operations",
-  "code": "OPS",
-  "dept": "Operations",
-  "title": "Weekly Production Plan & Forecast",
-  "desc": "Planner submits every Monday for the week just ended, one entry per brand.",
-  "fields": [
-   {
-    "name": "Week Starting",
-    "type": "date",
-    "options": null,
-    "req": true,
-    "hint": "Monday of the week being reported"
-   },
-   {
-    "name": "Brand",
-    "type": "choice",
-    "options": [
-     "Carib Lager",
-     "Stag",
-     "Shandy Carib Ginger",
-     "Shandy Carib Sorrel",
-     "Malta Carib",
-     "Other"
-    ],
-    "req": true,
-    "hint": ""
-   },
-   {
-    "name": "Planned Cases",
-    "type": "number",
-    "options": null,
-    "req": true,
-    "hint": ""
-   },
-   {
-    "name": "Actual Cases",
-    "type": "number",
-    "options": null,
-    "req": true,
-    "hint": ""
-   },
-   {
-    "name": "Forecast Next Month (cases)",
-    "type": "number",
-    "options": null,
-    "req": true,
-    "hint": ""
-   },
-   {
-    "name": "Production Cost (XCD)",
-    "type": "number",
-    "options": null,
-    "req": true,
-    "hint": "Total cost for this brand this week, in EC dollars"
-   },
-   {
-    "name": "Submitted By (Planner)",
-    "type": "text",
-    "options": null,
-    "req": true,
-    "hint": ""
-   },
-   {
-    "name": "Comments",
-    "type": "long",
-    "options": null,
-    "req": false,
-    "hint": "Optional"
-   }
-  ]
- },
- {
-  "key": "qa",
-  "code": "QA",
-  "dept": "Quality Assurance",
-  "title": "QA Lab Results & Complaints",
-  "desc": "Log lab results, product holds and customer complaints. One entry per test or complaint.",
-  "fields": [
-   {
-    "name": "Record Date",
-    "type": "date",
-    "options": null,
-    "req": true,
-    "hint": ""
-   },
-   {
-    "name": "Recorded By",
-    "type": "text",
-    "options": null,
-    "req": true,
-    "hint": ""
-   },
-   {
-    "name": "Record Type",
-    "type": "choice",
-    "options": [
-     "Lab Result",
-     "Product Hold",
-     "Customer Complaint"
-    ],
-    "req": true,
-    "hint": ""
-   },
-   {
-    "name": "Brand",
-    "type": "choice",
-    "options": [
-     "Carib Lager",
-     "Stag",
-     "Shandy Carib Ginger",
-     "Shandy Carib Sorrel",
-     "Malta Carib",
-     "Other"
-    ],
-    "req": true,
-    "hint": ""
-   },
-   {
-    "name": "Batch / Brew No",
-    "type": "text",
-    "options": null,
-    "req": true,
-    "hint": ""
-   },
-   {
-    "name": "Parameter Tested",
-    "type": "choice",
-    "options": [
-     "ABV",
-     "pH",
-     "CO2 Volumes",
-     "Dissolved O2",
-     "Colour",
-     "Micro",
-     "Sensory",
-     "Fill Height",
-     "Other"
-    ],
-    "req": true,
-    "hint": "Choose Other for complaints"
-   },
-   {
-    "name": "Result Value",
-    "type": "number",
-    "options": null,
-    "req": false,
-    "hint": "Leave blank for complaints"
-   },
-   {
-    "name": "Within Spec",
-    "type": "choice",
-    "options": [
-     "Yes",
-     "No"
-    ],
-    "req": true,
-    "hint": ""
-   },
-   {
-    "name": "Complaint Category",
-    "type": "choice",
-    "options": [
-     "Not a complaint",
-     "Foreign Object",
-     "Flat / Low CO2",
-     "Off-taste",
-     "Packaging Defect",
-     "Short Fill",
-     "Other"
-    ],
-    "req": true,
-    "hint": "Choose Not a complaint for lab results"
-   },
-   {
-    "name": "Description",
-    "type": "long",
-    "options": null,
-    "req": false,
-    "hint": ""
-   },
-   {
-    "name": "Action Taken",
-    "type": "long",
-    "options": null,
-    "req": false,
-    "hint": ""
-   }
-  ]
  }
 ];</script>
 <script>/* Default settings; a config.js next to this file overrides them */
@@ -4811,6 +7036,14 @@ window.CBG_CONFIG = {
     racking: { file: "01 Brewing & Fermentation/CBG_Treatment_Racking_2026.xlsx", table: "tblRacking", flowUrl: "" },
     fermentation: { file: "01 Brewing & Fermentation/CBG_Fermentation_Tracking_2026.xlsx", table: "tblFermentation", flowUrl: "" },
     lagerprocess: { file: "01 Brewing & Fermentation/CBG_Lager_Process_2026.xlsx", table: "tblLagerProcess", flowUrl: "" },
+    pac_consumption: { file: "04 Packaging/CBG_Bottling_Consumption_2026.xlsx", table: "tblBottlingConsumption", flowUrl: "" },
+    pac_downtime: { file: "04 Packaging/CBG_Filler_Downtime_2026.xlsx", table: "tblFillerDowntime", flowUrl: "" },
+    pac_washer: { file: "04 Packaging/CBG_Washer_Data_2026.xlsx", table: "tblWasher", flowUrl: "" },
+    pac_ebi: { file: "04 Packaging/CBG_EBI_Data_2026.xlsx", table: "tblEBI", flowUrl: "" },
+    pac_filler: { file: "04 Packaging/CBG_Filler_Data_2026.xlsx", table: "tblFiller", flowUrl: "" },
+    pac_pasteurizer: { file: "04 Packaging/CBG_Pasteurizer_Data_2026.xlsx", table: "tblPasteurizer", flowUrl: "" },
+    pac_crates: { file: "04 Packaging/CBG_Crate_Removal_2026.xlsx", table: "tblCrateRemoval", flowUrl: "" },
+    pac_sighter: { file: "04 Packaging/CBG_Manual_Sighter_2026.xlsx", table: "tblSighterLog", flowUrl: "" },
     hse: { file: "02 HSE/CBG_HSE_Register_2026_DEMO.xlsx", table: "tblHSE", flowUrl: "" },
     facilities: { file: "03 Facilities/CBG_Utilities_Weekly_2026_DEMO.xlsx", table: "tblUtilities", flowUrl: "" },
     packaging: { file: "04 Packaging/CBG_Packaging_Line_Shift_2026_DEMO.xlsx", table: "tblPackaging", flowUrl: "" },
@@ -4863,6 +7096,7 @@ function defaults(form) {
       if (f.name === "Week Starting") { const d = new Date(now); d.setDate(d.getDate() - ((d.getDay() + 6) % 7) - 7); v[f.name] = isoDate(d); }
       else v[f.name] = form.target && !f.req ? "" : isoDate(now);  /* newer sheets: only the main date starts as today */
     } else if (f.type === "time") v[f.name] = form.key === "hse" ? `${pad(hr)}:${pad(now.getMinutes())}` : "";
+    else if (f.name === "Shift" && f.options && f.options.length === 3 && !f.options.includes("Day")) v[f.name] = f.options[hr < 7 ? 0 : hr < 15 ? 1 : 2];
     else if (f.name === "Shift") v[f.name] = hr >= 6 && hr < 14 ? "Day" : hr >= 14 && hr < 22 ? "Evening" : "Night";
     else if (f.name === "Month") v[f.name] = MONTHS[now.getMonth()];
     else if (f.name === "Week") v[f.name] = "W" + Math.min(5, Math.ceil(now.getDate() / 7));
@@ -4902,6 +7136,23 @@ function minsBetween(a, b) {
   let d = (h2 * 60 + m2) - (h1 * 60 + m1); if (d < 0) d += 1440; return d;
 }
 /* fill a minutes box from its start/end times, unless the person typed their own figure */
+/* worked-out boxes (form.auto): filled for the operator, who can still overwrite them */
+function autoCalc(form, v) {
+  if (!form.auto) return;
+  current.auto = current.auto || {};
+  const n = k => { const x = parseFloat(v[k]); return isFinite(x) ? x : null; };
+  for (const [tgt, op, ...a] of form.auto) {
+    let r = null;
+    if (op === "mins") r = minsBetween(v[a[0]], v[a[1]]);
+    else if (op === "pct") { const x = n(a[0]), y = n(a[1]); r = x != null && y ? +(x / y * 100).toFixed(2) : null; }
+    else if (op === "sum") { const xs = a.map(n); r = xs.some(x => x != null) ? xs.reduce((s, x) => s + (x || 0), 0) : null; }
+    if (r == null) continue;
+    if (v[tgt] === "" || v[tgt] == null || current.auto[tgt] === v[tgt]) {
+      v[tgt] = String(r); current.auto[tgt] = v[tgt];
+      const w = document.querySelector(`[data-name="${CSS.escape(tgt)}"] input`); if (w && w !== document.activeElement) w.value = v[tgt];
+    }
+  }
+}
 function autoFill(form, v) {
   return; /* the brew sheet is filled exactly as on paper */
   current.auto = current.auto || {};
@@ -4962,6 +7213,14 @@ const ICON = {
   racking: '<rect x="2" y="7" width="7" height="13" rx="2"/><rect x="15" y="7" width="7" height="13" rx="2"/><path d="M9 11h6M13 9l2 2-2 2"/>',
   fermentation: '<path d="M6 3h12v14a6 6 0 0 1-12 0z"/><circle cx="10" cy="12" r="1"/><circle cx="14" cy="9" r="1"/><circle cx="13" cy="15" r="1"/>',
   lagerprocess: '<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V2h6v2M9 10h6M9 14h6M9 18h4"/>',
+  pac_consumption: '<path d="M8 2h8l-1 5v13a2 2 0 0 1-2 2h-2a2 2 0 0 1-2-2V7z"/><path d="M9 12h6"/>',
+  pac_downtime: '<circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2M9 2h6"/>',
+  pac_washer: '<path d="M7 3c0 3-3 4-3 8a8 8 0 0 0 16 0c0-4-3-5-3-8"/><path d="M8 14a4 4 0 0 0 8 0"/>',
+  pac_ebi: '<circle cx="12" cy="12" r="3"/><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/>',
+  pac_filler: '<path d="M12 2v6M8 8h8l-1 3H9zM9 11v9a2 2 0 0 0 2 2h2a2 2 0 0 0 2-2v-9"/>',
+  pac_pasteurizer: '<rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 10v4M10 10v4M14 10v4M18 10v4"/>',
+  pac_crates: '<rect x="3" y="7" width="18" height="12" rx="1"/><path d="M3 11h18M8 7v12M16 7v12"/>',
+  pac_sighter: '<circle cx="11" cy="11" r="7"/><path d="M21 21l-5-5M8 11h6"/>',
   entries: '<path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/>'
 };
 const svg = k => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ICON[k] || ICON.home}</svg>`;
@@ -4992,7 +7251,7 @@ const DEPTS = [...new Set(FORMS.map(f => f.dept))];
 const slug = d => String(d).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 const deptForms = d => FORMS.filter(f => f.dept === d);
 const deptHref = d => { const fs = deptForms(d); return fs.length > 1 ? "#d-" + slug(d) : "#f-" + fs[0].key; };
-const deptIcon = d => { const fs = deptForms(d); return fs.length > 1 ? (/brew/i.test(d) ? "brewing" : fs[0].key) : fs[0].key; };
+const deptIcon = d => { const fs = deptForms(d); return fs.length > 1 ? (/brew/i.test(d) ? "brewing" : /packag/i.test(d) ? "packaging" : fs[0].key) : fs[0].key; };
 const deptCrumb = d => deptForms(d).length > 1 ? { href: "#d-" + slug(d), label: d } : d;
 const formCard = (f, n, top) => `<a class="fcard" href="#f-${f.key}">
         <span class="ico">${svg(f.key)}</span>
@@ -5273,7 +7532,7 @@ function onInput(e) {
 function applyRules() {
   const { form, vals } = current, r = rules(form.key, vals);
   Object.assign(vals, r.force);
-  autoFill(form, vals);
+  autoFill(form, vals); autoCalc(form, vals);
   document.querySelectorAll("#theForm [data-name]").forEach(w => {
     const n = w.dataset.name, ex = r.exclude[n] || [];
     w.hidden = r.hide.has(n);
